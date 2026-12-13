@@ -1,0 +1,37 @@
+{
+  "title": "博士择导核查",
+  "institutions": [],
+  "unit_targets": {},
+  "regions": [],
+  "departments": [],
+  "programs": [],
+  "channels": [],
+  "exclude_institutions": [],
+  "topics": [],
+  "objects": [],
+  "methods": [],
+  "exclude_topics": [],
+  "aliases": {},
+  "match": "any",
+  "paper_types": [
+    "journal"
+  ],
+  "author_roles": [],
+  "min_papers": 0,
+  "require_full_funding": false,
+  "require_capacity": false,
+  "require_consent": false,
+  "require_advisor": false,
+  "requirements": [],
+  "target": 0,
+  "quotas": {},
+  "priority": [
+    "topics",
+    "objects",
+    "methods",
+    "papers",
+    "funding"
+  ],
+  "max_age_days": 0,
+  "language": "both"
+}

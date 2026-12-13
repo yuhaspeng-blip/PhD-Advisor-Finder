@@ -1,0 +1,18 @@
+{
+  "seeds": [
+    {
+      "url": "https://sound.example/roster/hearing",
+      "file": "hearing.html",
+      "institution": "青枫声音学院",
+      "unit": "听觉研究系",
+      "kind": "roster"
+    },
+    {
+      "url": "https://sound.example/roster/archive",
+      "file": "archive.html",
+      "institution": "青枫声音学院",
+      "unit": "声音档案中心",
+      "kind": "roster"
+    }
+  ]
+}

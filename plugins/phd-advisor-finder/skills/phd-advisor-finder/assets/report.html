@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-APP_HASH'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>博士择导助手 · 离线研究报告</title>
+<style>
+:root{--ink:#192f36;--muted:#5a6e73;--edge:#dce5e2;--bg:#f4f6f3;--green:#086757;--paper:#fff;--warm:#9e5014;--focus:#164cc4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}a{color:var(--green);text-underline-offset:3px}a:hover{color:#053933}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--edge)}.inner,main{width:min(1340px,93%);margin:auto}
+.inner,.brand,.row,.line,.toolbar,.head,.actions,.chips{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inner{min-height:68px;justify-content:space-between;padding:12px 0}.brand{font-weight:730;letter-spacing:.4px;font-size:17px;gap:9px}
+.sigil{flex:none;width:35px;height:35px}.sep{width:1px;height:20px;background:var(--edge);margin:0 6px}.small,small,.sub,.desc{color:var(--muted);font-size:13px;font-weight:400}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.ghost{background:none;border:1px solid transparent;border-radius:8px;font-size:14px;padding:7px 13px}
+nav button[aria-pressed=true],nav button:hover{background:#e5f1ed;color:var(--green);font-weight:650}.downloads{display:flex;gap:15px;align-items:center;font-size:13px}
+main{padding-bottom:40px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:36px 0 23px}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(26px,3vw,36px);font-weight:720;letter-spacing:-.8px;line-height:1.35;margin:7px 0}
+h2{font-size:21px;line-height:1.45}h3{font-size:17px}h4{font-size:15px}.eyebrow{font-size:12px;color:var(--green);font-weight:730;letter-spacing:1.6px}
+.brief{color:#425e63;font-size:14px;max-width:860px}.aside{text-align:right}.aside strong{font-size:17px}.aside p{font-size:13px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.metric{text-align:left;background:#fff;border:1px solid var(--edge);border-radius:14px;padding:15px 19px;position:relative}
+.metric span{color:var(--muted);display:block;font-size:13px}.metric strong{font-size:28px;line-height:1.35;margin-top:2px;display:block;font-weight:680;font-variant-numeric:tabular-nums}
+.metric[aria-pressed=true]{color:white;background:#123f43;border-color:#123f43}.metric[aria-pressed=true] span{color:#daeae8}
+.metric:hover,.card:hover,.ghost:hover,select:hover,.btn:hover{border-color:#669b92}
+.toolbar{background:white;border:1px solid var(--edge);padding:14px;border-radius:14px;gap:10px;margin-bottom:20px}
+input,select,.btn{min-height:42px;border:1px solid #d1deda;border-radius:9px;padding:8px 12px;font-size:14px;background:white}
+input{flex:2 1 235px;min-width:0}select{flex:1 1 137px;min-width:0;max-width:240px}.ghost{font-weight:630;color:var(--green);padding:8px 10px}
+.btn{padding:6px 13px;min-height:36px}.btn[aria-pressed=true],.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn:disabled{opacity:.5;cursor:default}
+.head,.line{justify-content:space-between}.head{margin:20px 0 14px}.head .row{gap:9px}.head .small{padding-top:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card,.panel,.tile,.empty{background:var(--paper);border:1px solid var(--edge);border-radius:15px;padding:20px;min-width:0}
+.card{display:flex;flex-direction:column;gap:13px;transition:border-color .15s}.card h3{font-size:20px}.card .line:first-child{align-items:start;flex-wrap:nowrap}
+.card .meta{font-size:14px;color:var(--muted);margin-top:2px}.code{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);letter-spacing:.25px}
+.badge,.chip{font-size:12px;display:inline-block;border-radius:6px;padding:3px 9px;background:#eef3f2;color:#435d63}
+.badge{font-weight:650;white-space:nowrap}.eligible,.yes{color:#086452;background:#dcf2e8}.pending,.unknown{color:#92500d;background:#fff0d7}
+.future{color:#3156a1;background:#e9f0ff}.excluded,.no{color:#9c4040;background:#fbe9e8}.closed{color:#5e686d;background:#ecefee}
+.chips{gap:5px}.chip{color:#205b59;background:#eaf3f2;max-width:100%}.card .chips{min-height:26px}
+.summaryline{color:#304c52;font-size:14px}.insight{padding:11px 12px;background:#f5f8f7;border-radius:9px;line-height:1.65;font-size:13px;min-height:63px}
+.insight .sub{display:block;font-size:12px;margin-bottom:1px}.insight .urgent{color:#81501f}
+.actions{justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #e5ebe8}
+.empty{padding:45px 20px;text-align:center}.empty p{margin:10px auto;max-width:680px;color:var(--muted)}
+.pager{display:flex;gap:16px;align-items:center;justify-content:center;margin:25px auto}
+footer{color:var(--muted);font-size:12px;padding:20px 0;border-top:1px solid var(--edge);margin-top:35px}
+#tray{position:sticky;bottom:16px;background:#153f42;border-radius:14px;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;box-shadow:0 8px 28px #143b4226;margin-top:16px}
+#tray[hidden]{display:none}#tray button{background:#e8f6f1;color:#15554d;flex:none;border:0}.panel{padding:5px 20px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top;min-width:100px;max-width:430px}
+tr:last-child td{border-bottom:0}th{color:var(--muted);font-weight:560;font-size:13px}table.compare td{min-width:200px}table.compare th{position:sticky;left:0;background:white;min-width:99px}
+.wrap{white-space:pre-wrap}.stack{display:grid;gap:12px}.tile{padding:17px 20px}.tile p{font-size:14px;margin-top:6px}
+dialog{border:0;color:var(--ink);width:min(760px,97%);max-height:94vh;max-height:94dvh;padding:0;box-shadow:0 20px 80px #17363724;border-radius:19px}
+dialog::backdrop{background:rgba(10,31,40,.45)}.modalbar{display:flex;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;border-bottom:1px solid var(--edge);padding:15px 25px;background:white;z-index:3}
+#info{padding:0 25px 26px}.modalbar h2{font-size:20px}#info h3{margin:20px 0 8px}#info p{margin:5px 0}.tile+.tile{margin-top:9px}
+#info .tile{background:#f7faf9;border-radius:12px;border-color:#e2ebe6}#info .chips{margin-top:10px}
+.ref{display:flex;align-items:baseline;gap:7px;font-size:13px;padding:6px 0;color:#425e63;border-top:1px solid #e8ede9}
+.notice{padding:12px 16px;border-radius:10px;background:#fff6e4;color:#77470f;margin:14px 0}
+details{margin:12px 0}summary{cursor:pointer;color:var(--green);font-size:14px}
+.sr{position:absolute;clip:rect(1px,1px,1px,1px);width:1px;height:1px;overflow:hidden}
+@media(max-width:1120px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.downloads{margin-left:auto}.brand .wide,.sep{display:none}.inner{gap:8px}.inner nav{gap:2px}.metric{padding:12px}}
+@media(max-width:860px){.inner nav{order:3;width:100%;gap:2px}.inner nav button{flex:1 1 auto;padding:6px 7px}.aside{text-align:left}.aside strong{font-size:15px}.hero{margin:24px 0 15px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:14px}.metric{display:flex;align-items:center;justify-content:space-between;gap:4px}.metric strong{font-size:21px}.toolbar input{flex-basis:100%}.panel{padding:3px 9px}}
+@media(max-width:665px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:17px}.brand{font-size:15px}h1{font-size:25px}.aside{display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline}.hero{gap:7px}.metric{padding:8px 11px;border-radius:10px}.metric span{font-size:12px}.metric strong{font-size:19px}select{max-width:none;flex:1 1 38%}.toolbar{padding:10px;gap:7px}.modalbar{padding:13px 15px}#info{padding:0 15px 20px}.downloads{gap:11px}.panel{border-radius:12px}.inner nav button{font-size:13px}.head{gap:7px}.head h2{font-size:18px}#tray{bottom:6px;padding:10px 13px}.stack{gap:9px}}
+@media(max-width:380px){.metric{display:block;padding:6px 10px}.hero{margin-top:16px}.sigil{width:28px;height:28px}nav button{padding:4px}.toolbar select{flex-basis:44%}}
+@media print{nav,.downloads,.toolbar,.actions,.pager,#tray{display:none!important}.card,.tile{break-inside:avoid}body{background:white}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<div class="brand"><svg class="sigil" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#123f43"/><path d="M12 23 32 13 52 23 32 33Z" fill="#bbecd6"/><path d="M18 32v9q14 13 28 0v-9l-14 7Z" fill="white"/><path d="M52 23v18" stroke="#e7be77" stroke-width="3"/><circle cx="52" cy="42" r="3" fill="#e7be77"/></svg>博士择导助手<span class="sep"></span><span class="wide small">本地研究报告</span></div>
+<nav id="nav" aria-label="报告分区"></nav>
+<div class="downloads"><a href="report.xlsx" download>工作簿 ↓</a><a href="report.md" download>报告 ↓</a></div>
+</div></header>
+<main>
+<div class="hero"><div><div class="eyebrow" id="cycle"></div><h1 id="title"></h1><div class="brief" id="brief"></div></div><div class="aside"><strong id="quota"></strong><p id="date"></p></div></div>
+<div id="main"></div>
+<div id="tray" hidden></div>
+<footer id="foot"></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailname"><div class="modalbar"><h2 id="detailname"></h2><button class="btn" id="close">关闭 ×</button></div><div id="info"></div></dialog>
+<noscript>请启用本地 JavaScript，或直接打开同目录的 report.md 与 report.xlsx。</noscript>
+<script type="application/json" id="dataset">/*CASE_DATA*/</script>
+<script id="app">
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("dataset").textContent), p=data.profile, people=data.people;
+const roster=p.purpose==="roster";
+const labels={listed:"名册已核",all:"全部人员",eligible:"可申请",pending:"待核实",future:"未开放",closed:"已截止",excluded:"已排除",
+yes:"符合",no:"不符",unknown:"待核",open:"开放中",done:"已完成",individual:"个人招生",group:"导师组",full:"全额资助",partial:"部分资助",none:"无资助",competitive:"竞争性资助",
+faculty:"教师主页",directory:"招生目录",notice:"招生通知",funding:"资助说明",lab:"研究团队",roster:"成员名册",publication:"出版记录",index:"文献索引",secondary:"二手线索",statement:"直接说明",
+journal:"期刊",conference:"会议",preprint:"预印本",blocked:"受阻",empty:"未发现",skipped:"跳过",missing:"未查",topics:"研究问题",objects:"研究对象",methods:"研究方法",
+program:"培养项目",source:"来源核验",pool:"发现池",coverage:"名册对照",person:"人员复核",route:"反查路径",profile:"补充范围",capture:"网页线索",unit:"相邻院系",labs:"研究团队",paper:"论文反查",papers:"成果数",
+candidate:"候选列命中",reference:"仅参考",ambiguous:"同名待核",not_found:"未见",works:"作品",sources:"来源",routes:"路径",queries:"查询",people:"人员"};
+const text=v=>(Object.prototype.hasOwnProperty.call(labels,v)?labels[v]:v)||"待核";
+const fmt=t=>t?t.replace("T"," ").replace(/(\d\d:\d\d):00(?=Z|[+-]\d\d:\d\d$)/,"$1").replace(/([+-]\d\d:\d\d)$/," UTC$1").replace(/Z$/," UTC"):"待核";
+const join=(a,s=" · ")=>(a||[]).filter(x=>x!==null&&x!==undefined&&x!=="").join(s);
+const unique=a=>Array.from(new Set(a.filter(Boolean)));
+const el=(tag,cls="",value)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x};
+const div=(cls,v)=>el("div",cls,v), para=(v,cls="")=>el("p",cls,v), sm=v=>el("span","small",v);
+const btn=(title,fn,cls="btn",selected)=>{let b=el("button",cls,title);b.type="button";b.onclick=fn;if(selected!==undefined)b.setAttribute("aria-pressed",String(selected));return b};
+const pair=(a,b,cls="line")=>{let box=div(cls);box.append(a,b);return box};
+const badge=(key,title)=>el("span","badge "+key,title||text(key));
+const mapBy=a=>new Map(a.map(x=>[x.id,x]));
+const persons=mapBy(people), sources=mapBy(data.sources), routes=mapBy(data.routes);
+const works=new Map();for(const w of data.works){if(!works.has(w.person))works.set(w.person,[]);works.get(w.person).push(w)}
+const routeList=x=>x.paths.map(id=>routes.get(id));
+const workList=x=>works.get(x.id)||[];
+const best=x=>routes.get(x.selected_route||x.best_route);
+const tabs={pool:"研究池",compare:"对比",check:"检索进度",trace:"旧表与变化",refs:"来源"};
+let section="pool",pick=new Set(),filter={},page=0,refQuery="",taskFilter="",compareMax=4;
+const take=12,root=$("main");
+function reset(){filter={q:"",institution:"",topic:"",method:"",state:"all",selected:""};page=0}
+reset();
+$("title").textContent=p.title||"博士择导核查";
+$("cycle").textContent=join([p.cycle||"入学年度待定",join(p.channels||[])])+"  /  研究与申请";
+$("brief").textContent=join([join(p.topics,"、"),join(p.objects,"、"),join(p.methods,"、")])||"按机构、方向和申请条件核对导师";
+$("quota").textContent="已入选 "+data.quota.selected+" 人"+(data.quota.target?"，目标 "+data.quota.target+" 人":"")+(data.quota.shortfall?"，缺 "+data.quota.shortfall+" 人":"");
+if(roster){
+ $("cycle").textContent="名册与岗位核对";
+ $("brief").textContent=data.quality.disclaimer;
+ $("quota").textContent="已核 "+data.stats.listed+" 人 · 待核 "+data.stats.pending+" 人";
+}else if(p.search_mode==="provided")$("brief").textContent+=" · 限给定材料";
+$("date").textContent="截至 "+fmt(p.as_of);
+$("foot").textContent="仅供本地核查。个人剩余名额与指导意愿需单独确认。 "+data.quality.disclaimer+"  v"+data.engine_version+" · "+data.case_sha256.slice(0,12);
+function header(title,desc,control){
+ let box=div("head"),left=div("row");left.append(el("h2","",title));if(desc)left.append(sm(desc));box.append(left);if(control)box.append(control);return box
+}
+function empty(target,title,desc,button){
+ let x=div("empty");x.append(el("h3","",title),para(desc||""));if(button)x.append(button);target.append(x)
+}
+function go(name){section=name;draw();window.scrollTo({top:0,behavior:"instant"})}
+function bars(){
+ $("nav").replaceChildren(...Object.entries(tabs).map(([key,name])=>btn(name+(key==="compare"?" "+pick.size:""),()=>go(key),"",section===key)));
+ const tray=$("tray");tray.hidden=!pick.size||section!=="pool";tray.replaceChildren();
+ if(!tray.hidden)tray.append(el("span","",join(Array.from(pick).map(id=>persons.get(id).name+" "+id),"、")),btn("对比 "+pick.size+" / "+compareMax,()=>go("compare")))
+}
+function toggle(x){if(pick.has(x.id))pick.delete(x.id);else if(pick.size<compareMax)pick.add(x.id);bars();if(section==="compare")draw();else if(section==="pool")cards()}
+function pickBtn(x){
+ let b=btn(pick.has(x.id)?"已加入对比":"＋ 对比",()=>toggle(x),"btn",pick.has(x.id));
+ b.disabled=pick.size>=compareMax&&!pick.has(x.id);b.setAttribute("aria-label",b.textContent+" "+x.name+" "+x.id);return b
+}
+function chips(values){
+ let x=div("chips");for(let t of unique(values))x.append(el("span","chip",t));return x
+}
+function selector(placeholder,values,onchange,chosen){
+ const s=el("select");s.setAttribute("aria-label",placeholder);s.add(new Option(placeholder,""));
+ for(const v of values)s.add(new Option(Array.isArray(v)?v[1]:v,Array.isArray(v)?v[0]:v));
+ s.value=chosen;s.onchange=()=>onchange(s.value);return s
+}
+function search(placeholder,initial,oninput){
+ let q=el("input");q.type="search";q.setAttribute("aria-label",placeholder);q.placeholder=placeholder;q.value=initial;q.oninput=()=>oninput(q.value);return q
+}
+function pool(){
+ let metrics=div("metrics");
+ for(let k of (roster?["all","listed","pending"]:["all","eligible","pending","future","closed","excluded"])){
+  let b=btn("",()=>{filter.state=k;page=0;draw()},"metric",filter.state===k);
+  b.append(el("span","",text(k)),el("strong","",k==="all"?people.length:data.stats[k]));metrics.append(b)
+ }
+ root.append(metrics);
+ const bar=div("toolbar");
+ const set=(k,v)=>{filter[k]=v;page=0;cards()};
+ bar.append(search("搜索姓名、论文、专业或编号",filter.q,v=>set("q",v)));
+ for(let [k,name,values] of [
+  ["institution","全部任职单位",unique(people.map(x=>x.institution))],
+  ["topic","全部研究问题",unique(people.flatMap(x=>x.topics||[]))],
+  ["method","全部研究方法",unique(people.flatMap(x=>x.methods||[]))],
+  ["selected","全部入选状态",[["yes","仅看入选"],["no","暂未入选"]]]])
+ if(!roster||k==="institution")bar.append(selector(name,values,v=>set(k,v),filter[k]));
+ bar.append(btn("重置",()=>{reset();draw()},"ghost"));root.append(bar);
+ let box=div("");box.id="records";root.append(box);cards()
+}
+const searchable=new Map(people.map(x=>[x.id,join([x.id,x.name,x.institution,x.note,x.department,join(x.aliases),join(x.identifiers),join(x.topics),join(x.objects),join(x.methods),
+ ...workList(x).flatMap(w=>[w.title,w.doi,w.venue,w.id]),...routeList(x).flatMap(r=>[r.id,r.program,r.code,r.direction,r.department,r.channel,r.institution,r.region])]," ").toLowerCase()]));
+function cards(){
+ const box=$("records");box.replaceChildren();let words=filter.q.trim().toLowerCase().split(/\s+/);
+ let matches=people.filter(x=>(filter.state==="all"||filter.state===x.state)&&(!filter.institution||x.institution===filter.institution)&&(!filter.topic||(x.topics||[]).includes(filter.topic))&&
+ (!filter.method||(x.methods||[]).includes(filter.method))&&(!filter.selected||(filter.selected==="yes")===x.selected)&&words.every(w=>searchable.get(x.id).includes(w)));
+ let exact=x=>[x.id,x.name].some(a=>a.toLowerCase()===filter.q.trim().toLowerCase());
+ matches.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+ let h=header("研究池",matches.length+" 人 · 已按证据和偏好排序",btn("复核待办 "+data.tasks.length,()=>go("check"),"ghost"));h.setAttribute("aria-live","polite");box.append(h);
+ if(!matches.length){empty(box,people.length?"没有符合当前筛选的记录":"尚未建立研究池",people.length?"可放宽检索条件，或查看未开放和已截止的路径。":"先查看检索任务，核对来源后再录入。",btn(people.length?"清除筛选":"查看检索任务",()=>{reset();go(people.length?"pool":"check")}));return}
+ let grid=div("grid");box.append(grid);
+ for(let x of matches.slice(page*take,(page+1)*take)){
+  let card=el("article","card"),id=div("");
+  id.append(el("h3","",x.name),div("meta",join([x.institution,x.department])),div("code",x.id+(x.selected?"  ·  已入选":"")));
+  card.append(pair(id,badge(x.state)));
+  let list=unique([...(x.topics||[]),...(x.objects||[]),...(x.methods||[])]);
+  if(!roster)card.append(list.length?chips(list.slice(0,4)):sm("研究方向待查"));
+  if(!roster)card.append(div("summaryline","研究匹配 "+text(x.fit)+" · 成果 "+x.paper_count+" 篇 · "+x.paths.length+" 条路径"));
+  const b=best(x), insight=div("insight");
+  if(roster){insight.append(div("sub","名册说明"),div("",x.note||x.reasons[0]||x.discovery||"见来源记录"))}else if(x.state==="eligible"&&b){insight.append(div("sub",join([b.program,text(b.mode),b.next_step])),div("urgent",fmt(b.next_at)+" 截止"))}
+  else insight.append(div("sub",b?join([b.program,b.channel]):"培养项目待查"),div("",x.reasons[0]||"待核实"));
+  const link=btn("依据与路径 →",()=>detail(x),"ghost");link.setAttribute("aria-label","查看 "+x.name+" "+x.id+" 依据与路径");
+  card.append(insight,pair(pickBtn(x),link,"actions"));grid.append(card)
+ }
+ if(matches.length>take){
+  let nav=div("pager");let goPage=n=>{page=n;cards();$("records").scrollIntoView()};
+  let a=btn("上一页",()=>goPage(page-1)),b=btn("下一页",()=>goPage(page+1));
+  a.disabled=page<=0;b.disabled=(page+1)*take>=matches.length;nav.append(a,sm((page+1)+" / "+Math.ceil(matches.length/take)),b);box.append(nav)
+ }
+}
+function reference(s){
+ let box=div("ref");box.append(el("span","code",s.id));let info=div("");
+ if(s.url&&/^https?:\/\//i.test(s.url)){
+  let a=el("a","",s.title+" ↗");a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";info.append(a)
+ }else info.append(el("span","",s.title));
+ info.append(div("sub",join([text(s.kind),s.checked,s.locator,s.issue||"已核原文",s.note])));box.append(info);return box
+}
+function refs(box,ids){for(const key of unique(ids)){let s=sources.get(key);if(s)box.append(reference(s))}}
+function detail(x){
+ const d=$("detail"),body=$("info");body.replaceChildren();
+ $("detailname").textContent=join([x.name,x.id]);let title=div("row");title.append(badge(x.state),sm(join([x.institution,x.department,x.discovery])));body.append(title);
+ if(roster){body.append(el("h3","","名册核对"),para(x.note||x.discovery||"请核对原始名册"),para(data.quality.disclaimer,"sub"));refs(body,x.evidence);d.showModal();d.scrollTop=0;$("close").focus();return}
+ body.append(el("h3","","研究交集"),para(x.note||"暂未记载额外说明"),chips([...(x.topics||[]),...(x.objects||[]),...(x.methods||[])]));
+ body.append(para(join(["研究匹配 "+text(x.fit),x.identity_ok?"任职已核":"任职待核","博导标记 "+text(x.advisor||"unknown"),"合格成果 "+x.paper_count+" 篇"]),"desc"));
+ if(x.warnings.length)body.append(para(join(x.warnings),"desc"));
+ if(x.academic_gaps.length||x.academic_fail.length)body.append(div("notice",join(x.academic_fail.concat(x.academic_gaps))));
+ refs(body,[x.faculty_source,x.works_complete_source,...(x.research_sources||[])]);
+ body.append(el("h3","","报考路径 · "+x.paths.length));
+ if(!x.paths.length)body.append(para("尚未定位正式培养项目。"));
+ for(const b of routeList(x)){
+  let t=div("tile");t.append(pair(el("h4","",join([b.program,b.code,b.id])),badge(b.state)),para(join([b.institution,b.department,b.direction,b.cycle,b.channel,text(b.mode||"unknown")]),"sub"));
+  t.append(para(join(["年度资格 "+text(b.eligibility),"窗口 "+text(b.window),"资金 "+text(b.facts.funding),"个人余量 "+text(b.facts.capacity),"接收意愿 "+text(b.facts.consent)])));
+  t.append(para("开放于 "+fmt(b.opens),"desc"));
+  for(let s of b.deadlines||[])t.append(para(s.step+" · "+fmt(s.at)+(s.done_at?" · 已完成于 "+fmt(s.done_at):"")+" · "+(s.source||b.notice||"来源待查"),"desc"));
+  for(const [k,v] of Object.entries(b.requirements||{}))t.append(para(join([k,text(v.value),v.note,v.source]),"desc"));
+  if(b.reasons.length)t.append(para(join(b.reasons)));
+  if(b.warnings.length||b.note)t.append(para(join([...b.warnings,b.note]),"sub"));refs(t,b.evidence);body.append(t)
+ }
+ body.append(el("h3","","论文及成果 · "+workList(x).length));
+ if(!workList(x).length)body.append(para("尚无作品证据，不能据此推断实际发表数量。"));
+ for(let w of workList(x)){
+  let t=div("tile");t.append(pair(el("h4","",w.title),badge(w.counted?"yes":"pending",w.counted?"计入":"未计入")),para(join([w.venue,w.date,text(w.type),w.role,w.doi]),"sub"));
+  if(w.reasons.length||w.note)t.append(para(join([...w.reasons,w.note])));refs(t,[w.source]);body.append(t)
+ }
+ body.style.paddingTop="18px";d.showModal();d.scrollTop=0;$("close").focus()
+}
+$("close").onclick=()=>$("detail").close();
+$("detail").addEventListener("click",e=>{if(e.target===$("detail")){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}});
+function table(target,headers,rows,cls=""){
+ let box=div("panel"),t=el("table",cls),thead=el("thead"),tr=el("tr");box.tabIndex=0;
+ for(const title of headers){let th=el("th");th.scope="col";if(title instanceof Node)th.append(title);else th.textContent=title;tr.append(th)}thead.append(tr);t.append(thead);
+ const body=el("tbody");for(const row of rows){let line=el("tr");row.forEach((value,i)=>{let td=el(i===0&&cls==="compare"?"th":"td");if(value instanceof Node)td.append(value);else td.textContent=value??"—";line.append(td)});body.append(line)}
+ t.append(body);box.append(t);target.append(box)
+}
+function compare(){
+ let xs=Array.from(pick).map(id=>persons.get(id));root.append(header("并排对比",xs.length+" / "+compareMax,btn("返回研究池",()=>go("pool"))));
+ if(!xs.length){empty(root,"还没有加入对比的导师","在研究池点选「＋ 对比」，一次可比较四人。",btn("去选择",()=>go("pool")));return}
+ const heads=xs.map(x=>{let b=div("");b.append(btn(x.name+" · "+x.id,()=>detail(x),"ghost"),btn("移除",()=>toggle(x)));return b});
+ const rows=[
+  ["当前判断",x=>badge(x.state)],["任职单位",x=>join([x.institution,x.department])],["研究匹配",x=>text(x.fit)],["问题交集",x=>join(x.matched.topics)||"—"],
+  ["对象交集",x=>join(x.matched.objects)||"—"],["方法交集",x=>join(x.matched.methods)||"—"],["研究说明",x=>x.note],
+  ["博导标记",x=>text(x.advisor||"unknown")],["已核成果",x=>x.paper_count+" 篇"],["计入作品",x=>join(workList(x).filter(w=>w.counted).map(w=>w.title))||"—"],
+  ["培养项目",x=>join(routeList(x).map(b=>join([b.id,b.program,text(b.state)])) )||"待核"],["参考路径",x=>best(x)?.id],
+  ["年度资格",x=>text(best(x)?.eligibility)],["招生方式",x=>text(best(x)?.mode)],["最早待办",x=>join([best(x)?.next_step,best(x)?.next_at])||"—"],
+  ["经费",x=>text(best(x)?.facts.funding)],["个人余量",x=>text(best(x)?.facts.capacity)],["接收意愿",x=>text(best(x)?.facts.consent)],
+  ["理由与提示",x=>join([...x.reasons,...x.warnings,...(best(x)?.warnings||[])])||"—"],
+  ["来源编号",x=>join(unique([...x.evidence,...(best(x)?.evidence||[])]))||"待核"]
+ ];
+ table(root,["比较项",...heads],(roster?rows.slice(0,2).concat([["说明",x=>x.note],["来源",x=>join(x.evidence)]]):rows).map(([a,fn])=>[a,...xs.map(fn)]),"compare");
+ root.append(para("个人余量等判断按所示参考路径。点姓名查看其余入口，横向滚动可看全部列。","desc"))
+}
+function check(){
+ let q=data.quality;
+ root.append(header("覆盖与复核",q.finished_queries+" / "+q.planned_queries+" 个检索分支已记录"));
+ root.append(para(q.disclaimer,"desc"));
+ if(Object.values(data.quota.regions).some(n=>n>0))root.append(div("notice","地区缺口 · "+join(Object.entries(data.quota.regions).map(([a,n])=>a+" "+n+" 人"))));
+ if(data.coverage.length){
+  table(root,["机构","名册","实查 / 分母","其余项","状态","依据"],data.coverage.map(c=>[c.institution,c.unit,c.checked+" / "+(c.expected??"未知"),
+   join((c.excluded||[]).map(x=>x.name+" · "+x.reason))||"—",join(c.issues)||"已对账",c.source]))
+ }
+ let choose=selector("全部任务",unique(data.tasks.map(t=>t.kind)).map(k=>[k,text(k)]),v=>{taskFilter=v;draw()},taskFilter);
+ root.append(header("复核待办",data.tasks.length+" 条",choose));
+ const filtered=data.tasks.filter(t=>!taskFilter||taskFilter===t.kind);
+ if(filtered.length)table(root,["优先级","类型","关联编号","动作","检索建议","受阻原因与暂缓日"],filtered.map(t=>[t.priority,text(t.kind),t.subject,t.action,t.query,join([t.deferred?.reason,t.deferred?.through])||"—"]));
+ else empty(root,"暂无待办","结论限于本轮设定和已提供的材料。");
+ let details=el("details");details.append(el("summary","","检索计划与实际记录"));
+ table(details,["分支","查询","进度","依据","备注"],data.plan.map(q=>[text(q.lane),q.query,text(q.status),join(q.sources),q.note]));
+ if(data.queries.length)table(details,["实际记录","查询","状态","来源","说明"],data.queries.map(q=>[q.id,q.query,text(q.status),join(q.sources),q.note]));
+ root.append(details)
+}
+function trace(){
+ root.append(header("旧表追溯",data.history?data.history.files.length+" 份文件":"本轮未关联旧表"));
+ if(data.history){
+  root.append(para(data.history.limit,"desc"));
+  table(root,["姓名","ID","扫描分类"],Object.entries(data.history.summary).map(([k,v])=>[persons.get(k).name,k,v==="pool"?"师资列命中":text(v)]));
+  if(data.history.hits.length)table(root,["人员","文件","工作表","位置","字段","分类"],data.history.hits.map(x=>[x.person,x.file,x.sheet,x.cell,x.part,x.role==="pool"?"师资列命中":text(x.role)]))
+ }
+ root.append(header("版本变化",data.baseline||"尚未指定对照快照"));
+ if(data.changes?.length)table(root,["编号","类型","变化","字段","旧值","新值"],data.changes.map(c=>[c.id,text(c.kind),c.change,join(c.fields),JSON.stringify(c.before),JSON.stringify(c.after)]));
+ else empty(root,data.baseline?"两个快照的比较字段没有差异":"暂无对照","更新时可按运行编号对比旧快照。未再次发现不等同于离职。")
+}
+function sourceView(){
+ root.append(header("来源索引",data.sources.length+" 条"));
+ let bar=div("toolbar"),box=div("stack");
+ function paint(){
+  let matches=data.sources.filter(s=>JSON.stringify(s).toLowerCase().includes(refQuery.toLowerCase()));
+  box.replaceChildren();
+  for(const s of matches){let t=div("tile");t.append(reference(s));let line=join([s.institution,s.cycle,s.channel,s.program,s.supersedes?"更新 "+s.supersedes:""]);if(line)t.append(para(line,"sub"));box.append(t)}
+  if(!matches.length)empty(box,"没有匹配的来源","尝试其他关键词或编号。")
+ }
+ bar.append(search("搜索来源编号、标题、单位、网址",refQuery,v=>{refQuery=v;paint()}));root.append(bar,box);paint()
+}
+function draw(){bars();root.replaceChildren();({pool,compare,check,trace,refs:sourceView})[section]()}
+draw();
+</script>
+</body>
+</html>

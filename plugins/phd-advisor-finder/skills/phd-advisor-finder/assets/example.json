@@ -1,0 +1,847 @@
+{
+  "schema": 1,
+  "profile": {
+    "title": "织物保护 · 虚构演练",
+    "as_of": "2042-04-03T12:00:00+08:00",
+    "cycle": "2042 秋",
+    "institutions": [
+      "云纺大学",
+      "岚屿工艺学院"
+    ],
+    "regions": [
+      "云岸",
+      "屿北"
+    ],
+    "channels": [
+      "秋季统招"
+    ],
+    "topics": [
+      "古织物褪色"
+    ],
+    "objects": [
+      "植物染料"
+    ],
+    "methods": [
+      "反射光谱"
+    ],
+    "match": "topic_method",
+    "since": "2039-04-03",
+    "min_papers": 1,
+    "require_full_funding": true,
+    "require_advisor": true,
+    "target": 3,
+    "quotas": {
+      "云岸": 1,
+      "屿北": 1
+    },
+    "language": "zh"
+  },
+  "sources": [
+    {
+      "id": "A1",
+      "kind": "faculty",
+      "title": "云纺大学教师简介与任职表",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 A1 第 1 页",
+      "institution": "云纺大学"
+    },
+    {
+      "id": "A2",
+      "kind": "directory",
+      "title": "云纺大学本期研究生导师组目录",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 A2 第 1 页",
+      "institution": "云纺大学",
+      "cycle": "2042 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "A3",
+      "kind": "notice",
+      "title": "云纺大学报考须知与时限",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 A3 第 1 页",
+      "institution": "云纺大学",
+      "cycle": "2042 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "A4",
+      "kind": "funding",
+      "title": "云纺大学资助方案与例外名单",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 A4 第 1 页",
+      "institution": "云纺大学",
+      "cycle": "2042 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "B1",
+      "kind": "faculty",
+      "title": "岚屿工艺学院教师简介与任职表",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 B1 第 1 页",
+      "institution": "岚屿工艺学院"
+    },
+    {
+      "id": "B2",
+      "kind": "directory",
+      "title": "岚屿工艺学院本期研究生导师组目录",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 B2 第 1 页",
+      "institution": "岚屿工艺学院",
+      "cycle": "2042 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "B3",
+      "kind": "notice",
+      "title": "岚屿工艺学院报考须知与时限",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 B3 第 1 页",
+      "institution": "岚屿工艺学院",
+      "cycle": "2042 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "B4",
+      "kind": "funding",
+      "title": "岚屿工艺学院资助方案与例外名单",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 B4 第 1 页",
+      "institution": "岚屿工艺学院",
+      "cycle": "2042 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "B5",
+      "kind": "notice",
+      "title": "材料研究组单开批次公告",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 B5 第 1 页",
+      "institution": "岚屿工艺学院",
+      "cycle": "2042 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "A6",
+      "kind": "directory",
+      "title": "往期跨专业接收目录",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 A6 第 1 页",
+      "institution": "云纺大学",
+      "cycle": "2041 秋",
+      "channel": "秋季统招"
+    },
+    {
+      "id": "J1",
+      "kind": "publication",
+      "title": "染料褪色与色阶重建 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J1 第 1 页"
+    },
+    {
+      "id": "J2",
+      "kind": "publication",
+      "title": "无损光谱与植物染料耐光性 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J2 第 1 页"
+    },
+    {
+      "id": "J3",
+      "kind": "publication",
+      "title": "传统织物的光老化 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J3 第 1 页"
+    },
+    {
+      "id": "J4",
+      "kind": "publication",
+      "title": "馆藏染织品的色变记录 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J4 第 1 页"
+    },
+    {
+      "id": "J5",
+      "kind": "publication",
+      "title": "透射与反射实验的差异 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J5 第 1 页"
+    },
+    {
+      "id": "J6",
+      "kind": "publication",
+      "title": "微量样品的高光谱对照 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J6 第 1 页"
+    },
+    {
+      "id": "J7",
+      "kind": "publication",
+      "title": "复原色的误差分析 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J7 第 1 页"
+    },
+    {
+      "id": "J8",
+      "kind": "publication",
+      "title": "纸质文献的染色工艺 · 虚构作品条目",
+      "checked": "2042-04-03",
+      "verified": true,
+      "locator": "虚构档案 J8 第 1 页"
+    }
+  ],
+  "people": [
+    {
+      "id": "P01",
+      "name": "苏染",
+      "institution": "云纺大学",
+      "department": "文物保护系",
+      "faculty_source": "A1",
+      "advisor": "yes",
+      "research_sources": [
+        "A1"
+      ],
+      "topics": [
+        "古织物褪色"
+      ],
+      "objects": [
+        "植物染料"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "院系名册",
+      "note": "个体光谱信号可以解释不同光照下的变化。",
+      "aliases": [
+        "Su Ran"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "叶澄",
+      "institution": "岚屿工艺学院",
+      "department": "材料系",
+      "faculty_source": "B1",
+      "advisor": "yes",
+      "research_sources": [
+        "B1"
+      ],
+      "topics": [
+        "古织物褪色"
+      ],
+      "objects": [
+        "植物染料"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "实验室与项目互查",
+      "note": "从材料实验室反查培养项目，跨院方法匹配。"
+    },
+    {
+      "id": "P03",
+      "name": "闻锦",
+      "institution": "云纺大学",
+      "department": "设计系",
+      "faculty_source": "A1",
+      "advisor": "yes",
+      "research_sources": [
+        "A1"
+      ],
+      "topics": [
+        "古织物褪色"
+      ],
+      "objects": [
+        "植物染料"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "成果反查",
+      "note": "有研究交集，资助需要另行竞争。"
+    },
+    {
+      "id": "P04",
+      "name": "苏染",
+      "institution": "岚屿工艺学院",
+      "department": "工艺史系",
+      "faculty_source": "B1",
+      "advisor": "yes",
+      "research_sources": [
+        "B1"
+      ],
+      "topics": [
+        "古织物褪色"
+      ],
+      "objects": [
+        "植物染料"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "院系名册",
+      "note": "与云纺大学同名，已分设人员编号。"
+    },
+    {
+      "id": "P05",
+      "name": "江棉",
+      "institution": "云纺大学",
+      "department": "文物保护系",
+      "faculty_source": "A1",
+      "advisor": "yes",
+      "research_sources": [
+        "A1"
+      ],
+      "topics": [
+        "古织物褪色"
+      ],
+      "objects": [
+        "植物染料"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "实验室与项目互查",
+      "note": "该批次推荐材料已截止。"
+    },
+    {
+      "id": "P06",
+      "name": "陈绫",
+      "institution": "岚屿工艺学院",
+      "department": "材料系",
+      "faculty_source": "B1",
+      "advisor": "yes",
+      "research_sources": [
+        "B1"
+      ],
+      "topics": [
+        "古织物褪色"
+      ],
+      "objects": [
+        "植物染料"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "成果反查",
+      "note": "新批次尚未开放。"
+    },
+    {
+      "id": "P07",
+      "name": "舒绘",
+      "institution": "岚屿工艺学院",
+      "department": "工艺史系",
+      "faculty_source": "B1",
+      "advisor": "yes",
+      "research_sources": [
+        "B1"
+      ],
+      "topics": [
+        "古织物褪色"
+      ],
+      "objects": [
+        "植物染料"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "院系名册",
+      "note": "公告仅承诺部分费用。"
+    },
+    {
+      "id": "P08",
+      "name": "陆青纱",
+      "institution": "云纺大学",
+      "department": "设计系",
+      "faculty_source": "A1",
+      "advisor": "yes",
+      "research_sources": [
+        "A1"
+      ],
+      "topics": [
+        "纸张保护"
+      ],
+      "objects": [
+        "纸张"
+      ],
+      "methods": [
+        "反射光谱"
+      ],
+      "discovery": "实验室与项目互查",
+      "note": "只在往年目录找到线索。"
+    }
+  ],
+  "works": [
+    {
+      "id": "W01",
+      "person": "P01",
+      "title": "染料褪色与色阶重建",
+      "venue": "虚构材料保护学报",
+      "date": "2041-01-19",
+      "type": "journal",
+      "source": "J1",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first"
+    },
+    {
+      "id": "W01b",
+      "person": "P01",
+      "title": "染料褪色与色阶重建",
+      "venue": "虚构材料保护学报",
+      "date": "2041-01-19",
+      "type": "journal",
+      "source": "J1",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first",
+      "note": "同文的另一条索引记录，不能再计一篇。"
+    },
+    {
+      "id": "W02",
+      "person": "P02",
+      "title": "无损光谱与植物染料耐光性",
+      "venue": "虚构材料保护学报",
+      "date": "2041-02-19",
+      "type": "journal",
+      "source": "J2",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first"
+    },
+    {
+      "id": "W03",
+      "person": "P03",
+      "title": "传统织物的光老化",
+      "venue": "虚构材料保护学报",
+      "date": "2041-03-19",
+      "type": "journal",
+      "source": "J3",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first"
+    },
+    {
+      "id": "W04",
+      "person": "P04",
+      "title": "馆藏染织品的色变记录",
+      "venue": "虚构工艺研讨会",
+      "date": "2041-04-19",
+      "type": "conference",
+      "source": "J4",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first"
+    },
+    {
+      "id": "W05",
+      "person": "P05",
+      "title": "透射与反射实验的差异",
+      "venue": "虚构材料保护学报",
+      "date": "2041-05-19",
+      "type": "journal",
+      "source": "J5",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first"
+    },
+    {
+      "id": "W06",
+      "person": "P06",
+      "title": "微量样品的高光谱对照",
+      "venue": "虚构材料保护学报",
+      "date": "2041-06-19",
+      "type": "journal",
+      "source": "J6",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first"
+    },
+    {
+      "id": "W07",
+      "person": "P07",
+      "title": "复原色的误差分析",
+      "venue": "虚构材料保护学报",
+      "date": "2041-07-19",
+      "type": "journal",
+      "source": "J7",
+      "relevant": true,
+      "author_confirmed": true,
+      "role": "first"
+    },
+    {
+      "id": "W08",
+      "person": "P08",
+      "title": "纸质文献的染色工艺",
+      "venue": "虚构材料保护学报",
+      "date": "2041-08-19",
+      "type": "journal",
+      "source": "J8",
+      "relevant": false,
+      "author_confirmed": true,
+      "role": "first"
+    }
+  ],
+  "routes": [
+    {
+      "id": "R01",
+      "person": "P01",
+      "institution": "云纺大学",
+      "department": "文物保护系",
+      "region": "云岸",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "文物保护学",
+      "mode": "individual",
+      "listing": "yes",
+      "directory": "A2",
+      "notice": "A3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-25T16:00:00+08:00"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "full",
+      "funding_source": "A4",
+      "note": "按虚构简章核验。"
+    },
+    {
+      "id": "R01b",
+      "person": "P01",
+      "institution": "云纺大学",
+      "department": "文物保护系",
+      "region": "云岸",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "纺织史",
+      "mode": "group",
+      "listing": "yes",
+      "directory": "A2",
+      "notice": "A3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "网报",
+          "at": "2042-03-21T12:00:00+08:00"
+        }
+      ],
+      "funding": "full",
+      "funding_source": "A4",
+      "note": "按虚构简章核验。"
+    },
+    {
+      "id": "R02",
+      "person": "P02",
+      "institution": "岚屿工艺学院",
+      "department": "材料系",
+      "region": "屿北",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "材料与工艺",
+      "mode": "group",
+      "listing": "yes",
+      "directory": "B2",
+      "notice": "B3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-03T05:00:00Z"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "full",
+      "funding_source": "B4",
+      "note": "按虚构简章核验。"
+    },
+    {
+      "id": "R03",
+      "person": "P03",
+      "institution": "云纺大学",
+      "department": "设计系",
+      "region": "云岸",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "文物保护学",
+      "mode": "individual",
+      "listing": "yes",
+      "directory": "A2",
+      "notice": "A3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-25T16:00:00+08:00"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "competitive",
+      "funding_source": "A4",
+      "note": "按虚构简章核验。"
+    },
+    {
+      "id": "R04",
+      "person": "P04",
+      "institution": "岚屿工艺学院",
+      "department": "工艺史系",
+      "region": "屿北",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "材料与工艺",
+      "mode": "group",
+      "listing": "yes",
+      "directory": "B2",
+      "notice": "B3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-25T16:00:00+08:00"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "full",
+      "funding_source": "B4",
+      "note": "按虚构简章核验。"
+    },
+    {
+      "id": "R05",
+      "person": "P05",
+      "institution": "云纺大学",
+      "department": "文物保护系",
+      "region": "云岸",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "文物保护学",
+      "mode": "individual",
+      "listing": "yes",
+      "directory": "A2",
+      "notice": "A3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-02T16:00:00+08:00"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "full",
+      "funding_source": "A4",
+      "note": "按虚构简章核验。"
+    },
+    {
+      "id": "R06",
+      "person": "P06",
+      "institution": "岚屿工艺学院",
+      "department": "材料系",
+      "region": "屿北",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "材料与工艺",
+      "mode": "group",
+      "listing": "yes",
+      "directory": "B2",
+      "notice": "B5",
+      "criteria": "yes",
+      "opens": "2042-04-09T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-25T16:00:00+08:00"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "full",
+      "funding_source": "B4",
+      "note": "按虚构简章核验。"
+    },
+    {
+      "id": "R07",
+      "person": "P07",
+      "institution": "岚屿工艺学院",
+      "department": "工艺史系",
+      "region": "屿北",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "材料与工艺",
+      "mode": "group",
+      "listing": "yes",
+      "directory": "B2",
+      "notice": "B3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-25T16:00:00+08:00"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "partial",
+      "funding_source": "B4",
+      "note": "仅免学费。"
+    },
+    {
+      "id": "R08",
+      "person": "P08",
+      "institution": "云纺大学",
+      "department": "设计系",
+      "region": "云岸",
+      "cycle": "2042 秋",
+      "channel": "秋季统招",
+      "program": "文物保护学",
+      "mode": "individual",
+      "listing": "yes",
+      "directory": "A6",
+      "notice": "A3",
+      "criteria": "yes",
+      "opens": "2042-03-20T09:00:00+08:00",
+      "schedule_complete": true,
+      "deadlines": [
+        {
+          "step": "推荐材料寄达",
+          "at": "2042-04-25T16:00:00+08:00"
+        },
+        {
+          "step": "网报",
+          "at": "2042-04-30T17:00:00+08:00"
+        }
+      ],
+      "funding": "full",
+      "funding_source": "A4",
+      "note": "按虚构简章核验。"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "CA",
+      "institution": "云纺大学",
+      "unit": "虚构院系合并名册",
+      "source": "A1",
+      "expected": 5,
+      "members": [
+        "P01",
+        "P03",
+        "P05",
+        "P08"
+      ],
+      "excluded": [
+        {
+          "name": "蒲墨",
+          "reason": "外单位讲座嘉宾"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "id": "CB",
+      "institution": "岚屿工艺学院",
+      "unit": "虚构院系合并名册",
+      "source": "B1",
+      "expected": 5,
+      "members": [
+        "P02",
+        "P04",
+        "P06",
+        "P07"
+      ],
+      "excluded": [
+        {
+          "name": "禾舒",
+          "reason": "博士后，未列教师岗位"
+        }
+      ],
+      "complete": true
+    }
+  ],
+  "queries": [
+    {
+      "id": "QA",
+      "query": "云纺大学 师资 研究人员",
+      "status": "done",
+      "sources": [
+        "A1"
+      ]
+    },
+    {
+      "id": "QA2",
+      "query": "云纺大学 2042 秋 秋季统招 博士 招生专业目录",
+      "status": "done",
+      "sources": [
+        "A2"
+      ]
+    },
+    {
+      "id": "QB",
+      "query": "岚屿工艺学院 师资 研究人员",
+      "status": "done",
+      "sources": [
+        "B1"
+      ]
+    },
+    {
+      "id": "QB2",
+      "query": "岚屿工艺学院 2042 秋 秋季统招 博士 招生专业目录",
+      "status": "done",
+      "sources": [
+        "B2"
+      ]
+    }
+  ]
+}

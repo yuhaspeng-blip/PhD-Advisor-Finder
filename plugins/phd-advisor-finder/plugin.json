@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "phd-advisor-finder",
+  "version": "1.0.0",
+  "description": "PhD Advisor Finder helps you find PhD supervisors, reconcile rosters, check evidence and compare application routes.",
+  "author": {
+    "name": "PhD Advisor Finder Contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "phd",
+    "advisors",
+    "research",
+    "admissions",
+    "博士择导"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "博士择导助手",
+        "shortDescription": "查找导师、核验论文与博士申请条件",
+        "longDescription": "按研究问题、对象和方法跨院系检索博士导师。逐条保留名册、作品与招生依据，对照历史清单，分开评估研究匹配、当年资格和当前窗口。支持本地 Python 生成可比较的离线报告和工作簿。仅在授权时请求公开学术资料，不代投、不发信。没有联网或代码执行能力时，按已提供材料整理并标出未核项。",
+        "developerName": "PhD Advisor Finder Contributors",
+        "category": "Education & Research",
+        "capabilities": [
+          "跨院系检索博士导师",
+          "核对名册、论文和招生依据",
+          "生成离线比较报告"
+        ],
+        "defaultPrompt": [
+          "按我的研究问题查找博士导师，并逐项核实当年申请路径。",
+          "请检查历史名单可能遗漏的院系和研究人员，先保留完整发现池。",
+          "用内置虚构案例演示导师对比和申请窗口判断。"
+        ],
+        "brandColor": "#0A6359",
+        "composerIcon": "./assets/advisor.svg",
+        "logo": "./assets/advisor.svg"
+      }
+    }
+  }
+}

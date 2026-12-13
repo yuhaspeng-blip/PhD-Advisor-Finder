@@ -1,0 +1,20 @@
+{
+  "name": "advisor-research",
+  "interface": {
+    "displayName": "PhD Advisor Finder"
+  },
+  "plugins": [
+    {
+      "name": "phd-advisor-finder",
+      "source": {
+        "source": "local",
+        "path": "./plugins/phd-advisor-finder"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}

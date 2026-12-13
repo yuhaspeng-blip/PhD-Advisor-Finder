@@ -1,0 +1,31 @@
+{
+  "title": "离线实测 · 声音档案（虚构）",
+  "as_of": "2043-03-12T12:00:00+08:00",
+  "cycle": "2043 秋",
+  "institutions": [
+    "青枫声音学院"
+  ],
+  "unit_targets": {
+    "青枫声音学院": [
+      "听觉研究系",
+      "声音档案中心"
+    ]
+  },
+  "search_mode": "provided",
+  "require_full_funding": true,
+  "require_advisor": true,
+  "min_papers": 1,
+  "paper_types": [
+    "journal"
+  ],
+  "since": "2040-03-12",
+  "topics": [
+    "古录音修复"
+  ],
+  "methods": [
+    "声谱重建"
+  ],
+  "match": "topic_method",
+  "target": 3,
+  "language": "zh"
+}
